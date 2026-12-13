@@ -53,6 +53,17 @@
         <a class="btn ghost" href="cooperation/index.html" data-i18n="cta.coop">商务合作</a>
       </div>
     </div>
+    <div class="hero-services">
+      <span class="hs-badge">🛠 <span>定制服务</span></span>
+      <strong class="hs-title">数据分析 · 脚本 · 课程</strong>
+      <div class="hs-grid">
+        <button type="button" class="hs-item" data-svc="数据分析"><span class="hs-ico">📊</span>数据分析</button>
+        <button type="button" class="hs-item" data-svc="脚本制作"><span class="hs-ico">⚙️</span>脚本制作</button>
+        <button type="button" class="hs-item" data-svc="课程服务"><span class="hs-ico">🎓</span>课程服务</button>
+        <button type="button" class="hs-item" data-svc="软件使用"><span class="hs-ico">🖥️</span>软件使用</button>
+      </div>
+      <span class="hs-tip">点击咨询报价与详情 →</span>
+    </div>
     <a class="hero-course" href="https://space.bilibili.com/386282560/pugv" target="_blank" rel="noopener">
       <span class="hc-badge">🎓 <span data-i18n="course.badge">B 站课堂 · 付费课程</span></span>
       <strong class="hc-title" data-i18n="course.title">XPS 数据分析付费课程</strong>
@@ -124,6 +135,18 @@
     </div>
   </div>
 </footer>
+<div id="svc-modal" class="svc-modal" hidden>
+  <div class="svc-modal-mask" data-svc-close></div>
+  <div class="coop-modal" role="dialog" aria-modal="true" aria-label="商务合作">
+    <button type="button" class="svc-modal-close" data-svc-close aria-label="关闭">&times;</button>
+    <h3>商务合作</h3>
+    <p class="svc-lead">扫描二维码或复制微信号添加，<strong>添加时请备注来意</strong>，以便更快沟通报价</p>
+    <div class="svc-qr"><img src="assets/img/qr-service.png" alt="商务合作微信二维码"></div>
+    <p class="svc-wx">微信号：<strong>FF-JGFXBZ</strong></p>
+    <button type="button" class="svc-copy" id="svcCopy">复制微信号</button>
+    <p class="svc-note">备注示例：数据分析 / 脚本制作 / 课程服务 / 软件使用</p>
+  </div>
+</div>
 <div id="modal" class="modal" hidden>
   <div class="modal-mask" data-close></div>
   <div class="modal-body">
@@ -134,6 +157,39 @@
 </div>
 <script src="assets/js/data.js?v=20261121a"></script>
 <script src="assets/js/main.js?v=20261121a"></script>
+<script>
+(function () {
+  var modal = document.getElementById("svc-modal");
+  if (!modal) return;
+  function open() { modal.hidden = false; document.body.style.overflow = "hidden"; }
+  function close() { modal.hidden = true; document.body.style.overflow = ""; }
+  document.querySelectorAll(".hs-item").forEach(function (b) {
+    b.addEventListener("click", open);
+  });
+  modal.addEventListener("click", function (e) {
+    if (e.target.hasAttribute("data-svc-close")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+  var copy = document.getElementById("svcCopy");
+  if (copy) copy.addEventListener("click", function () {
+    var wx = "FF-JGFXBZ";
+    var done = function () {
+      copy.textContent = "已复制 ✓";
+      setTimeout(function () { copy.textContent = "复制微信号"; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(wx).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = wx; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
+</script>
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
