@@ -590,7 +590,7 @@ nav a { padding: 6px 7px; font-size: 12.5px; white-space: nowrap; }
 
 /* ---------- 首页服务入口列 + 商务合作弹窗（2026-12-13） ---------- */
 .hero-services {
-  flex: 0 0 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 11px;
+  flex: 0 0 250px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 11px;
   background: linear-gradient(135deg, #0b4a63 0%, #0b6e99 60%, #12a08f 100%);
   border-radius: 14px; padding: 22px 22px; text-decoration: none; transition: .15s;
 }
@@ -606,7 +606,9 @@ nav a { padding: 6px 7px; font-size: 12.5px; white-space: nowrap; }
 }
 .hs-item:hover { background: #fff; color: var(--primary-dark, #084b69); transform: translateY(-2px); }
 .hs-ico { font-size: 15px; line-height: 1; }
-.hs-tip { margin-top: auto; font-size: 12.5px; color: rgba(255,255,255,.9); }
+.hs-tip { margin-top: 2px; font-size: 12.5px; color: rgba(255,255,255,.9); }
+.hero-course { justify-content: center; }
+.hero-course .hc-cta { margin-top: 6px; }
 [data-theme="dark"] .hero-services { background: linear-gradient(135deg, #0d2940 0%, #14506e 60%, #12876f 100%); }
 
 .svc-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -624,7 +626,8 @@ nav a { padding: 6px 7px; font-size: 12.5px; white-space: nowrap; }
 [data-theme="dark"] .svc-lead { color: #9fb3c8; }
 .svc-lead strong { color: var(--primary-dark, #084b69); }
 [data-theme="dark"] .svc-lead strong { color: #7ec2e2; }
-.svc-qr { width: 180px; height: 180px; margin: 0 auto 14px; display: block; border-radius: 10px; background: #fff; }
+.svc-qr { width: 200px; height: auto; margin: 0 auto 16px; border-radius: 10px; background: #fff; overflow: hidden; }
+.svc-qr img { width: 100%; height: auto; display: block; }
 .svc-wx { margin: 0 0 14px; font-size: 15px; color: #43535f; }
 [data-theme="dark"] .svc-wx { color: #b8c8d8; }
 .svc-wx strong { color: var(--primary, #0b6e99); letter-spacing: .5px; }
